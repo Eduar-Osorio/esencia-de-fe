@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Biblias cristianas y regalos con propósito. Encuentra una edición especial para ti o para regalar.">
+  <meta name="theme-color" content="#29b6d2">
+  <title>Esencia de Fe | Biblias y regalos cristianos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">🎄 Esta Navidad regala la Palabra · <a href="#regalos"><u>Ver regalos</u></a></div>
+  <header class="site-header">
+    <div class="lights" id="lt" aria-hidden="true"></div>
+    <div class="wrap nav">
+      <a class="brand" id="brand-name" href="#inicio" aria-label="Esencia de Fe, inicio"></a>
+      <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#biblias">Biblias</a>
+        <a href="#regalos">Regalos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="search-open" type="button" aria-label="Buscar productos">⌕</button>
+        <button class="icon-button" id="cart-open" type="button" aria-label="Abrir carrito">🛍️<span class="cart-count" id="cart-count" hidden>0</span></button>
+        <button class="icon-button" id="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="nav-links" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><h2 id="footer-name"></h2><p>Biblias y detalles especiales para acompañar tu crecimiento espiritual.</p></div>
+        <div><h3>Tienda</h3><a href="#biblias">Biblias</a><a href="#regalos">Regalos bíblicos</a></div>
+        <div><h3>Ayuda</h3><a href="#contacto">Contacto</a><a href="#politicas">Pedidos y envíos</a></div>
+      </div>
+      <p class="copyright">© <span id="year"></span> Esencia de Fe. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <div class="overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras" aria-hidden="true"></aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <button id="sn" type="button" aria-label="Activar o quitar la nieve" aria-pressed="true">❄</button>
+  <a id="whatsapp-float" class="whatsapp-float" href="#contacto" target="_blank" rel="noopener noreferrer" aria-label="Escribirnos por WhatsApp" title="Escribirnos por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.6 12.6 0 0 0 5.2 22.3L3.5 28.5l6.4-1.7A12.6 12.6 0 1 0 16 3.2Zm0 22.8a10.1 10.1 0 0 1-5.2-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A10.2 10.2 0 1 1 16 26Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2-.4.2-.7.1a8.3 8.3 0 0 1-2.5-1.5 9.2 9.2 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.3 3.6 5.6 5 .8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.5Z"/></svg>
+  </a>
+</body>
+</html>
