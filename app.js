@@ -158,6 +158,70 @@ function renderDetail(id) {
     </div></div></section>`;
 }
 
+function updateSeo(route) {
+  const product = route.startsWith('p-') ? getProduct(route.slice(2)) : null;
+  const pageInfo = product
+    ? {
+        title: `${product.name} | ${STORE.name}`,
+        description: `${product.description} Consulta precio, disponibilidad y envío por WhatsApp en ${STORE.name}.`
+      }
+    : {
+        inicio: {
+          title: 'Biblias cristianas en español y regalos | Esencia de Fe',
+          description: 'Encuentra Biblias cristianas en español y regalos con propósito. Explora ediciones Reina-Valera 1960, NTV, letra grande y diseños especiales.'
+        },
+        biblias: {
+          title: 'Comprar Biblias cristianas en español | Esencia de Fe',
+          description: 'Explora Biblias Reina-Valera 1960 y Nueva Traducción Viviente (NTV), letra grande, ediciones para mujer y diseños florales. Consulta disponibilidad por WhatsApp.'
+        },
+        regalos: {
+          title: 'Agendas y regalos cristianos | Esencia de Fe',
+          description: 'Descubre sets de regalo cristianos con agenda, bolígrafo y llavero. Consulta precio y disponibilidad con Esencia de Fe.'
+        },
+        nosotros: {
+          title: 'Sobre Esencia de Fe | Biblias y regalos cristianos',
+          description: 'Conoce Esencia de Fe, una tienda con una selección de Biblias cristianas y regalos especiales para compartir la Palabra.'
+        },
+        contacto: {
+          title: 'Contacto y pedidos por WhatsApp | Esencia de Fe',
+          description: 'Contacta a Esencia de Fe por WhatsApp para consultar precios, disponibilidad de Biblias, regalos y opciones de envío.'
+        },
+        politicas: {
+          title: 'Información de pedidos y envíos | Esencia de Fe',
+          description: 'Consulta cómo confirmar precios, disponibilidad, costos y tiempos de envío de tu pedido con Esencia de Fe.'
+        }
+      }[route] || {
+        title: 'Esencia de Fe | Biblias cristianas y regalos',
+        description: 'Encuentra Biblias cristianas en español y regalos con propósito en Esencia de Fe.'
+      };
+
+  document.title = pageInfo.title;
+  document.querySelector('meta[name="description"]').content = pageInfo.description;
+  document.querySelector('meta[property="og:title"]').content = pageInfo.title;
+  document.querySelector('meta[property="og:description"]').content = pageInfo.description;
+  document.querySelector('meta[name="twitter:title"]').content = pageInfo.title;
+  document.querySelector('meta[name="twitter:description"]').content = pageInfo.description;
+
+  if (!['http:', 'https:'].includes(location.protocol)) return;
+
+  const baseUrl = new URL('./', location.href).href;
+  const pageUrl = product ? `${baseUrl}#p-${product.id}` : `${baseUrl}${route === 'inicio' ? '' : `#${route}`}`;
+  const imageUrl = new URL(imagePath(product || products[2]), baseUrl).href;
+  const imageAlt = product ? product.name : 'Biblias cristianas y regalos de Esencia de Fe';
+  const canonical = document.querySelector('#canonical-url');
+  canonical.href = baseUrl;
+  document.querySelector('meta[property="og:url"]').content = pageUrl;
+  document.querySelector('meta[property="og:image"]').content = imageUrl;
+  document.querySelector('meta[property="og:image:alt"]').content = imageAlt;
+  document.querySelector('meta[name="twitter:image"]').content = imageUrl;
+  document.querySelector('meta[name="twitter:image:alt"]').content = imageAlt;
+
+  const schemaElement = document.querySelector('#site-schema');
+  const schema = JSON.parse(schemaElement.textContent);
+  schema['@graph'].forEach(entry => { entry.url = baseUrl; });
+  schemaElement.textContent = JSON.stringify(schema);
+}
+
 function renderPage() {
   const route = (location.hash || '#inicio').slice(1);
   if (route === 'biblias' || route === 'regalos') app.innerHTML = renderCatalog(route === 'biblias' ? 'biblia' : 'regalo');
@@ -175,7 +239,7 @@ function renderPage() {
     else link.removeAttribute('aria-current');
   });
   $('#nav-links').classList.remove('open');
-  document.title = route.startsWith('p-') && getProduct(route.slice(2)) ? `${getProduct(route.slice(2)).name} | ${STORE.name}` : `${STORE.name} | Biblias y regalos cristianos`;
+  updateSeo(route);
   if (route === 'biblias' || route === 'regalos') setupCatalog();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
